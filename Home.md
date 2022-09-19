@@ -7,10 +7,6 @@ The goal of LLTFI wiki page is to provide instructions for you to get started wi
 
 Describes the steps in using LLTFI, their purpose and their input/output dependencies
 
-[[ Get Started with LLTFI using the GUI | Get Started with using LLTFI with GUI]]
-
-Describes the steps in using LLTFI with the GUI
-
 [[ Get Started with LLTFI using the WEB GUI | Get Started with using LLTFI with WEB GUI]]
 
 Describes the steps in using LLTFI with the WEB GUI

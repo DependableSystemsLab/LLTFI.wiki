@@ -290,3 +290,15 @@ test_suite/Traces/
 └── factorial
 ## Each folder is a test case of group: Trace. 
 ```
+
+## Executing ML regression test
+Follow the below steps to build all the models and perform fault injection:
+1. Modify the `input.yaml` file in the current folder if you need to add any additional options.
+2. Execute the `execute_all_prog.sh` script with either the `compile` or `run` option.
+	- Use the `compile` option to download and build the model.
+	- Use the `run` option to perform fault injection.    
+	```
+	sh execute_all_prog.sh compile
+	sh execute_all_prog.sh run
+	```
+

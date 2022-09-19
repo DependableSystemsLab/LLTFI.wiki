@@ -1,5 +1,6 @@
 ## Dependencies: ##
-Nodejs.
+Nodejs. (v10.19.0)
+
 webpack
 
 ## Steps to set up the development environment: ##
