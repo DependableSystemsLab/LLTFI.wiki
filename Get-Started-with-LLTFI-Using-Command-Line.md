@@ -197,7 +197,7 @@ For **Software Failure** injection, specify **a failure** from [this list](https
     regSelMethod: <regloc/customregselector>
     
     ### if regloc is selected as regSelMethod ###
-    regloc: dstreg/allsrcreg/srcreg1/srcreg2/srcreg3/srcreg4
+    regloc: allreg/dstreg/allsrcreg/srcreg1/srcreg2/srcreg3/srcreg4
     
     ### if customregselector is selected as regSelMethod ###
     customRegSelector: <name of the custom register selector>
