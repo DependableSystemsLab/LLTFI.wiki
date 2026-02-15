@@ -54,7 +54,7 @@ Under `llfi/`, following files should be generated:
 **`prog_input/<program input files>`**: LLTFI will examine the arguments of the program and if they are files, LLTFI will stored them under `llfi/prog_input` in case the target program removing the input file after running.
 
 
-###**3) injectfault**:
+### **3) injectfault**:
 The script exists under `<LLFI_DST_ROOT>/bin/`. The script executes the fault injection executable that is generated in step 1). (**DEPRECATE:** To run this, you need to sit at the parent directory of the fault injection executable (`*-faultinjection.exe`), which is the same directory as input IR file if you haven't moved files after step 1)). More details can be found by running `injectfault --help`. To run this, _input.yaml_ must contain parameters under `runOption:` Please see below for the _input.yaml_ guide. 
 
 These scripts should be run in order initially for each target IR file. After compilation of the target program, and the creation of the profiling and fault injection executables, you may choose to only run `injectfault` to test different fault injections. However, if you need to make changes on the `compileOption` in _input.yaml_ (e.g. Inject into different sets of instructions.), you need to restart the procedure from step 1)
@@ -86,7 +86,7 @@ The message above shows that this injection is done with _bitflip_ type fault (f
 **`llfi/llfi_stat_output/llfi.stat.trace._m_-_n_.txt`**: These files are tracing records of the corresponding faulty runs. These are generated if `tracingPropagation:` is set to True and used later in trace analysis.
 
 
-##_input.yaml_ parameters
+## _input.yaml_ parameters
 The **_input.yaml_** file is used to configure the compilation and fault injection parameters and options. This file must be provided in same directory as your single IR file before going through the whole procedure. If you have moved the directory created in step 1), you also need to provide the file in the parent directory of your profiling/faultinjection executable in order to run the step 2)/3).
 
 A few things to note about yaml formating is that you must use spaces instead of tabs, and that you must leave one space after using a : or - sign. Incorrect formatting will cause the script to crash or throw an error.
@@ -108,7 +108,7 @@ runOption:
 	- forceRun]
 ```
 
-###**compileOption hierarchy**
+### **compileOption hierarchy**
 
 **compileOption** hierarchy defines the compile-time options of LLTFI, including _instruction selector_, _register selector_, tracing options, etc. 
 _instruction selector_ and _register selector_ are used to specify the scope of fault injection. Through configuring these two selectors, user can constrain the potential locations where a fault may occur. 
@@ -128,7 +128,7 @@ compileOption:
 	    - backward
 ```
 
-####**instSelMethod**: Define the instruction selector
+#### **instSelMethod**: Define the instruction selector
 **instSelMethod** is the block to define the instruction selector. It is located within the dictionary of **_compileOption_**. Below is the structure of this block:
 ```
     instSelMethod:
@@ -141,7 +141,7 @@ compileOption:
             - <command line options for the inst selector>
 ```
 
-#####_Built-in instruction selectors (for Hardware Injection):_
+##### _Built-in instruction selectors (for Hardware Injection):_
 * **_insttype_**: to include/exclude certain types of instructions as fault injection targets. Lists are specified as described in _input_masterlist.yaml_.
 An example of instSelMethod block with _insttype_ instruction selector applied:
 ```
@@ -171,7 +171,7 @@ An example of instSelMethod block with _funcname_ instruction selector applied:
             - main
 ```
 
-#####_Custom instruction selectors:_
+##### _Custom instruction selectors:_
 LLTFI also enables the user to specify a custom instruction selector to meet a specific scope of fault injection. Custom instruction selectors can be programmed and archived in LLTFI llvm pass library so that user can specify it in _input.yaml_ to use it. LLTFI also enables the user to add options to that specific instruction selector through LLVM command line interface.
 
 Custom instruction selectors are specified with option: **_customInstSelector_**, options passed to that selector are grouped in option: **__option__** under the name of **_customInstSelector_**. 
@@ -191,7 +191,7 @@ LLTFI also ships with many ready-to-go custom instruction selectors, many exampl
 
 For **Software Failure** injection, specify **a failure** from [this list](https://github.com/DependableSystemsLab/LLFI/wiki/Using-FIDL-to-create-a-Custom-Software-Fault-Injector-and-a-Custom-Instruction-Selector) under the `include:` of `customInstselector:`. LLFI does not support multiple software failures injection, however, to speed up the injection process, multiple failures can be specified, and [this script](https://github.com/DependableSystemsLab/LLFI/wiki/Failure-Auto-Scan-and-Batch-Mode-Scripts) can be used to individually inject each failure.
 
-####**regSelMethod**: Define the instruction selector
+#### **regSelMethod**: Define the instruction selector
 **regSelMethod** is the block to define the register selector. It is located within the dictionary of **_compileOption_**. **regSelMethod**: can be **_regloc_** or  **_customregselector_**. Below is the structure of this block:
 ```
     regSelMethod: <regloc/customregselector>
@@ -218,7 +218,7 @@ Example, use custom register selector: **_BufferOverflow(API)_** to select poten
 
 For **Software Failure** injection, use `customRegSelector: Automatic`. Note: if _customRegSelector_ is set to _Automatic_: `customRegSelector: Automatic`, LLFI will use the name of _customInstselector_ as the name of _customRegSelector_. This requires custom instruction selector and custom register selector to have the same name.
 
-####**tracingPropagation**: switch of tracing option
+#### **tracingPropagation**: switch of tracing option
 
 -**tracingPropagation**, when set to True, turns on instruction tracing, which traces the dynamic instruction values of all instructions. This can be used to study the fault propagation at the instruction level.
 
@@ -238,10 +238,10 @@ An example of **_tracingPropagation_** block:
         generateCDFG: True
 ```
 
-####**includeInjectionTrace**: consider the backward/forward slice
+#### **includeInjectionTrace**: consider the backward/forward slice
 -**includeInjectionTrace** can be omitted or have -forward and/or -backward, to include forward/backward trace of the selected instructions above as fault injection targets.
 
-###**runOption hierarchy**
+### **runOption hierarchy**
 **runOption** defines the run-time options of LLTFI. An runOption dictionary may contain ***multiple number*** of **run** blocks, each one will be considered as one run-time configuration and results from different blocks will be grouped separately (remember the **_errorfile-run-m-n_** in **_llfi/error_output/_**). Each **run** block has following options. You can specify up to 12 options, ***numOfRuns*** is mandatory.
  
 * ***numOfRuns***: This is self-explanatory.
@@ -306,8 +306,8 @@ runOption:
 
 ```
 
-###**kernelOption**
+### **kernelOption**
 If you wish to not be prompted by a confirmation screen whenever all runOptions are specified and numOfRuns is greater than 1, you may include the flag `-forceRun`. Remember that this will end up injecting exactly the same fault in each run. We recommend you not to specify the option unless you know what you are doing. 
 
-###**defaultTimeOut**
+### **defaultTimeOut**
 To specify a ***defaultTimeOut*** value for all fault injection experiments EXCEPT another **_timeOut_** option is specified in a *runOption* dictionary. The ***defaultTimeOut/timeOut*** value is used to decide whether the program hangs or not. We recommend specifying this to be high enough to ensure you don't get false positives.
